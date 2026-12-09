@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { Logo } from "./Logo";
+import { brand, services, industries } from "@/lib/content";
+
+export default function Footer() {
+  return (
+    <footer className="relative z-10 border-t border-ice/10 bg-gradient-to-b from-transparent via-void/40 to-void/80 px-5 pb-10 pt-20 md:px-10">
+      <div className="container-x">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Logo size={34} />
+            <p className="mt-6 max-w-xs text-silver">{brand.statement}</p>
+            <p className="mt-3 font-serif text-sm tracking-[0.2em] text-champagne">{brand.tagline}</p>
+          </div>
+          <FooterCol title="Solutions" items={services.map((s) => ({ label: s.title, href: "/#services" }))} />
+          <FooterCol title="Industries" items={industries.map((i) => ({ label: i.name, href: "/#industries" }))} />
+          <div className="md:col-span-3">
+            <h3 className="eyebrow">Contact</h3>
+            <ul className="mt-5 space-y-2.5 text-sm text-silver">
+              <li><span className="text-snow/50">Email · </span>{brand.email}</li>
+              <li><span className="text-snow/50">Phone · </span>{brand.phone}</li>
+              <li>{brand.location}</li>
+              <li className="pt-2 text-xs text-silver/60">Contact details are placeholders until launch.</li>
+            </ul>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {brand.socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} className="btn-ghost !px-3 !py-1.5 !text-[0.65rem]">{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-16 flex flex-col gap-4 border-t border-ice/10 pt-8 text-xs text-silver/70 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} SOVRA DIGITAL. All rights reserved.</p>
+          <div className="flex gap-6">
+            <Link href="/audit" className="hover:text-snow">Free AI Audit</Link>
+            <Link href="/privacy" className="hover:text-snow">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-snow">Terms & Conditions</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterCol({ title, items }: { title: string; items: { label: string; href: string }[] }) {
+  return (
+    <div className="md:col-span-2">
+      <h3 className="eyebrow">{title}</h3>
+      <ul className="mt-5 space-y-2.5 text-sm">
+        {items.map((i) => (
+          <li key={i.label}>
+            <a href={i.href} className="text-silver transition-colors hover:text-snow">{i.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
