@@ -1,107 +1,103 @@
 /**
- * Procedural blueprint for the SOVRA headquarters that assembles as the visitor scrolls.
- *
- * Every element is a box: position, size, Y rotation and a "delay" between 0 and 1.
- * The delay is the scroll progress at which the block arrives. Blocks with a
- * negative delay are already standing when the page loads (the stepped podium
- * the hero opens on). The last blocks (the crown) land as the footer arrives.
+ * Procedural blueprint for SOVRA HQ: a twisting glass skyscraper that assembles as
+ * the visitor scrolls. Three part types share one format:
+ *   structure = white architectural concrete/aluminium
+ *   glass     = reflective curtain wall
+ *   light     = cyan emissive light strips (picked up by bloom)
+ * "d" is the scroll progress (0..1) at which a part lands. Negative = standing at load.
  */
-export type Block = {
-  p: [number, number, number];
-  s: [number, number, number];
-  r: number;
-  d: number;
-  /** 1 = solid white architecture, 0 = dark glass */
-  m: number;
-};
+export type Part = { p: [number, number, number]; s: [number, number, number]; r: number; d: number };
+export type Blueprint = { structure: Part[]; glass: Part[]; light: Part[]; topY: number };
 
-const FLOORS = 14;
-const FLOOR_H = 0.56;
-const BASE_Y = 1.6;
+export const FLOORS = 26;
+const FH = 0.46;
+const BASE = 1.9;
 
-export function buildBlueprint(): Block[] {
-  const blocks: Block[] = [];
-  const add = (p: Block["p"], s: Block["s"], d: number, r = 0, m = 1) => blocks.push({ p, s, r, d, m });
+export function buildBlueprint(): Blueprint {
+  const structure: Part[] = [];
+  const glass: Part[] = [];
+  const light: Part[] = [];
 
-  // ---- Podium: an X of stepped platforms around a central core (visible at load)
-  add([0, BASE_Y / 2, 0], [2.6, BASE_Y, 2.6], -1);
+  const rot = (x: number, z: number, a: number): [number, number] => [x * Math.cos(a) - z * Math.sin(a), x * Math.sin(a) + z * Math.cos(a)];
+
+  // ---------------- Podium: an X of stepped platforms (visible at load, like the reference)
+  structure.push({ p: [0, BASE / 2, 0], s: [4.4, BASE, 4.4], r: 0, d: -1 });
+  glass.push({ p: [0, 0.55, 0], s: [4.5, 0.9, 4.5], r: 0, d: -1 }); // glazed lobby band
+  light.push({ p: [0, 0.03, 0], s: [4.62, 0.05, 4.62], r: 0, d: -1 });
   for (let arm = 0; arm < 4; arm++) {
     const a = Math.PI / 4 + (arm * Math.PI) / 2;
     const dx = Math.cos(a);
     const dz = Math.sin(a);
-    for (let k = 0; k < 4; k++) {
-      const h = BASE_Y - 0.1 - k * 0.36;
-      const dist = 1.85 + k * 0.92;
-      add([dx * dist, h / 2, dz * dist], [0.95, h, 1.25], -1, -a);
+    for (let k = 0; k < 5; k++) {
+      const h = BASE - 0.05 - k * 0.34;
+      const dist = 2.9 + k * 1.05;
+      structure.push({ p: [dx * dist, h / 2, dz * dist], s: [1.1, h, 1.7], r: -a, d: -1 });
+      light.push({ p: [dx * dist, 0.025, dz * dist], s: [1.16, 0.05, 1.76], r: -a, d: -1 });
+      // cyan reveal line under each tread
+      light.push({ p: [dx * (dist + 0.56), h - 0.06, dz * (dist + 0.56)], s: [0.02, 0.025, 1.7], r: -a, d: -1 });
     }
-    // a raised plinth half way along each arm, like a landing
-    const dist = 3.3;
-    add([dx * dist, 1.18, dz * dist], [0.7, 0.24, 0.9], -1, -a);
   }
 
-  // ---- Tower: floor by floor
-  const span = 0.84; // tower occupies progress 0.04 to 0.88
+  // ---------------- Tower: 26 twisting, tapering floors
+  const span = 0.82;
+  let lastW = 0;
+  let lastRot = 0;
   for (let f = 0; f < FLOORS; f++) {
-    const y = BASE_Y + f * FLOOR_H;
-    const setback = f >= 10 ? 0.78 : f >= 6 ? 0.9 : 1;
-    const w = 2.5 * setback;
-    const t0 = 0.04 + (f / FLOORS) * span;
-    const step = span / FLOORS;
-    const half = w / 2;
+    const y = BASE + f * FH;
+    const k = f / FLOORS;
+    const w = 3.5 * (1 - 0.22 * Math.pow(k, 1.4));
+    const a = f * 0.036;
+    const t0 = 0.03 + k * span;
+    const st = span / FLOORS;
+    const h = w / 2;
+    lastW = w;
+    lastRot = a;
 
-    // floor slab
-    add([0, y + 0.04, 0], [w + 0.18, 0.08, w + 0.18], t0);
-    // dark glass core of the floor
-    add([0, y + FLOOR_H / 2 + 0.04, 0], [w - 0.3, FLOOR_H - 0.1, w - 0.3], t0 + step * 0.2, 0, 0);
-    // corner columns
+    structure.push({ p: [0, y + 0.045, 0], s: [w + 0.34, 0.09, w + 0.34], r: a, d: t0 });
+    if (f % 3 === 0) light.push({ p: [0, y + 0.005, 0], s: [w + 0.37, 0.028, w + 0.37], r: a, d: t0 + st * 0.1 });
+    glass.push({ p: [0, y + 0.09 + (FH - 0.09) / 2, 0], s: [w - 0.06, FH - 0.09, w - 0.06], r: a, d: t0 + st * 0.25 });
+
     for (const [cx, cz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-      add([cx * (half - 0.06), y + FLOOR_H / 2 + 0.04, cz * (half - 0.06)], [0.16, FLOOR_H - 0.08, 0.16], t0 + step * 0.3);
+      const [x, z] = rot(cx * (h + 0.06), cz * (h + 0.06), -a);
+      structure.push({ p: [x, y + FH / 2 + 0.045, z], s: [0.2, FH - 0.09, 0.2], r: a, d: t0 + st * 0.35 });
     }
-    // facade fins, 3 per side
+    // curtain wall mullions, 3 per face
     for (let side = 0; side < 4; side++) {
       for (let i = -1; i <= 1; i++) {
         const off = i * (w / 4);
-        const along = side % 2 === 0;
-        const sign = side < 2 ? 1 : -1;
-        const px = along ? off : sign * (half + 0.02);
-        const pz = along ? sign * (half + 0.02) : off;
-        add([px, y + FLOOR_H / 2 + 0.04, pz], along ? [0.05, FLOOR_H - 0.12, 0.14] : [0.14, FLOOR_H - 0.12, 0.05], t0 + step * (0.45 + 0.1 * (i + 1)));
+        const lx = side % 2 === 0 ? off : (side === 1 ? 1 : -1) * (h + 0.01);
+        const lz = side % 2 === 0 ? (side === 0 ? 1 : -1) * (h + 0.01) : off;
+        const [x, z] = rot(lx, lz, -a);
+        const sz: [number, number, number] = side % 2 === 0 ? [0.025, FH - 0.1, 0.06] : [0.06, FH - 0.1, 0.025];
+        structure.push({ p: [x, y + FH / 2 + 0.045, z], s: sz, r: a, d: t0 + st * (0.5 + 0.12 * (i + 1)) });
       }
     }
-    // cantilevered terraces: the platforms reaching out from the tower
-    if (f === 3 || f === 8) {
-      const dir = f === 3 ? 1 : -1;
-      add([dir * (half + 0.9), y + 0.12, 0.3 * dir], [1.9, 0.24, 1.3], t0 + step * 0.8);
-      add([dir * (half + 1.6), y + 0.42, 0.3 * dir], [0.5, 0.36, 1.3], t0 + step * 0.9);
-    }
-    if (f === 5 || f === 11) {
-      const dir = f === 5 ? 1 : -1;
-      add([0.2 * dir, y + 0.12, dir * (half + 0.8)], [1.2, 0.24, 1.7], t0 + step * 0.85);
+    // cantilevered sky gardens
+    if (f === 7 || f === 15 || f === 21) {
+      const dir = f === 15 ? -1 : 1;
+      const len = f === 21 ? 2.2 : 2.9;
+      const [x, z] = rot(dir * (h + len / 2 - 0.2), 0.4 * dir, -a);
+      structure.push({ p: [x, y + 0.14, z], s: [len, 0.26, 2.2], r: a, d: t0 + st * 0.7 });
+      light.push({ p: [x, y - 0.005, z], s: [len + 0.03, 0.03, 2.23], r: a, d: t0 + st * 0.75 });
+      const [gx, gz] = rot(dir * (h + len - 0.25), 0.4 * dir, -a);
+      glass.push({ p: [gx, y + 0.45, gz], s: [0.05, 0.36, 2.15], r: a, d: t0 + st * 0.85 });
     }
   }
 
-  // ---- Crown: sovereign blades on top
-  const topY = BASE_Y + FLOORS * FLOOR_H;
-  add([0, topY + 0.06, 0], [2.3, 0.12, 2.3], 0.885);
-  const heights = [0.7, 1.15, 1.7, 1.15, 0.7];
-  for (let side = 0; side < 2; side++) {
-    heights.forEach((h, i) => {
-      const x = (i - 2) * 0.42;
-      const z = side === 0 ? 0.85 : -0.85;
-      add([x, topY + 0.12 + h / 2, z], [0.16, h, 0.16], 0.9 + i * 0.012 + side * 0.03);
-    });
+  // ---------------- Crown: stepped tapering rings, light bands and spire
+  let y = BASE + FLOORS * FH;
+  for (let i = 0; i < 5; i++) {
+    const w = lastW * (0.92 - i * 0.15);
+    const hh = 0.32 - i * 0.03;
+    const a = lastRot + (i + 1) * 0.06;
+    const d = 0.86 + i * 0.022;
+    structure.push({ p: [0, y + 0.04, 0], s: [w + 0.2, 0.08, w + 0.2], r: a, d });
+    glass.push({ p: [0, y + 0.08 + hh / 2, 0], s: [w, hh, w], r: a, d: d + 0.006 });
+    light.push({ p: [0, y + 0.08 + hh, 0], s: [w + 0.04, 0.03, w + 0.04], r: a, d: d + 0.01 });
+    y += 0.08 + hh;
   }
-  for (let side = 0; side < 2; side++) {
-    [0.7, 1.15, 0.7].forEach((h, i) => {
-      const z = (i - 1) * 0.55;
-      const x = side === 0 ? 0.85 : -0.85;
-      add([x, topY + 0.12 + h / 2, z], [0.16, h, 0.16], 0.95 + i * 0.01);
-    });
-  }
-  // spire
-  add([0, topY + 1.4, 0], [0.12, 2.6, 0.12], 0.985);
+  structure.push({ p: [0, y + 1.5, 0], s: [0.12, 3, 0.12], r: 0, d: 0.975 });
+  light.push({ p: [0, y + 3.05, 0], s: [0.14, 0.14, 0.14], r: 0, d: 0.985 });
 
-  return blocks;
+  return { structure, glass, light, topY: y };
 }
-
-export const TOWER_TOP = BASE_Y + FLOORS * FLOOR_H + 2.7;
