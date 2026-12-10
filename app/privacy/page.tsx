@@ -9,7 +9,7 @@ export default function Privacy() {
       title="Privacy Policy"
       updated="December 2026"
       sections={[
-        { h: "Who we are", p: ["THRONZ is an AI-first digital agency. Contact details will be published here before launch."] },
+        { h: "Who we are", p: ["ThronZ Digital is an AI-first digital agency. Contact details will be published here before launch."] },
         { h: "What we collect", p: ["Details you submit through our forms, AI assistant hand-over or audit report request: for example your name, email, company, website, industry, services of interest, budget range and message.", "Website URLs you submit to the free AI audit, and the public information we fetch from those sites to produce the report.", "Chat messages you send to the THRONZ AI Assistant. These are kept in your browser tab only, unless you choose to send them to our team with your contact details."] },
         { h: "How we use it", p: ["To reply to you, prepare proposals and audits, and improve our services. We don’t sell your personal data."] },
         { h: "Service providers", p: ["Depending on configuration, submissions may be processed by providers such as our database host, CRM, email delivery service, automation platform and AI model provider. A list of active providers will be published here before launch."] },

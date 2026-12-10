@@ -6,7 +6,7 @@ import { Bot, X, Send, RotateCcw, UserRound, ArrowUpRight, Loader2 } from "lucid
 
 type Msg = { role: "user" | "assistant"; content: string; action?: "lead_form" | "audit" };
 const STORE = "thronz-chat-v1";
-const greeting: Msg = { role: "assistant", content: "Hi, I’m the THRONZ AI Assistant. Tell me a little about your business and what you’d like to improve, and I’ll point you to the right solution." };
+const greeting: Msg = { role: "assistant", content: "Hi, I’m the ThronZ AI Assistant. Tell me a little about your business and what you’d like to improve, and I’ll point you to the right solution." };
 const starters = ["I run a dental clinic", "How much does a website cost?", "What is Royal Receptionist?", "Run a free AI audit"];
 
 export default function ChatWidget() {
@@ -63,7 +63,7 @@ export default function ChatWidget() {
         {open && (
           <motion.div
             role="dialog"
-            aria-label="THRONZ AI Assistant"
+            aria-label="ThronZ AI Assistant"
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
@@ -73,7 +73,7 @@ export default function ChatWidget() {
             <header className="flex items-center gap-3 border-b border-ice/10 px-5 py-4">
               <span className="grid h-10 w-10 place-items-center rounded-full bg-cyan/15 text-cyan shadow-[0_0_20px_-4px_#00d9ff]"><Bot size={18} /></span>
               <div className="flex-1">
-                <p className="font-display text-[0.95rem] tracking-wide">THRONZ AI Assistant</p>
+                <p className="font-display text-[0.95rem] tracking-wide">ThronZ AI Assistant</p>
                 <p className="text-[0.68rem] text-silver">
                   {mode === "knowledge-base" ? "Knowledge-base mode · scripted answers" : mode === "ai" ? "AI-powered · replies may be imperfect" : "Ask about services, pricing or AI"}
                 </p>
@@ -119,7 +119,7 @@ export default function ChatWidget() {
 
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label={open ? "Close THRONZ AI Assistant" : "Open THRONZ AI Assistant"}
+        aria-label={open ? "Close ThronZ AI Assistant" : "Open ThronZ AI Assistant"}
         className={`fixed bottom-5 right-5 z-[64] grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-ice to-cyan text-void shadow-[0_0_40px_-6px_#00d9ff] transition-transform hover:scale-105 sm:bottom-6 sm:right-6 ${open ? "max-sm:hidden" : "animate-pulse-ring"}`}
       >
         {open ? <X size={22} /> : <Bot size={24} />}

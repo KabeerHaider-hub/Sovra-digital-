@@ -298,10 +298,10 @@ export function About() {
       <div className="container-x">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionHead eyebrow="About THRONZ" title={<>A young team from Pakistan, <span className="font-serif italic text-champagne">building for the world.</span></>} />
+            <SectionHead eyebrow="About ThronZ Digital" title={<>A young team from Pakistan, <span className="font-serif italic text-champagne">building for the world.</span></>} />
             <Reveal delay={0.1}>
               <p className="mt-6 text-lg leading-relaxed text-silver">
-                THRONZ is an ambitious AI-first digital agency built to help businesses compete in an increasingly intelligent digital economy. We bring creative strategy, technology, marketing and automation together so businesses can build stronger digital foundations and scale more intelligently.
+                ThronZ Digital is an ambitious AI-first digital agency built to help businesses compete in an increasingly intelligent digital economy. We bring creative strategy, technology, marketing and automation together so businesses can build stronger digital foundations and scale more intelligently.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-silver">The name is <em className="font-serif not-italic text-champagne">throne</em>, spelled for a new generation: we build the systems that put our clients on top of their market.</p>
             </Reveal>

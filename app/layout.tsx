@@ -9,18 +9,18 @@ import { brand } from "@/lib/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "THRONZ · Your AI Growth Partner", template: "%s · THRONZ" },
+  title: { default: "ThronZ Digital · Your AI Growth Partner", template: "%s · ThronZ Digital" },
   description:
-    "THRONZ is an AI-first digital agency. One team for websites, branding, content, SEO, ads and AI automation, building intelligent growth systems for businesses in the US, UK and UAE.",
+    "ThronZ Digital is an AI-first digital agency. One team for websites, branding, content, SEO, ads and AI automation, building intelligent growth systems for businesses in the US, UK and UAE.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "THRONZ",
-    title: "THRONZ · Rule Your Market. Powered by AI.",
+    siteName: "ThronZ Digital",
+    title: "ThronZ Digital · Rule Your Market. Powered by AI.",
     description: "Websites, brands, marketing and AI automation built as one intelligent growth system.",
     url: SITE_URL,
   },
-  twitter: { card: "summary_large_image", title: "THRONZ", description: brand.tagline },
+  twitter: { card: "summary_large_image", title: "ThronZ Digital", description: brand.tagline },
   robots: { index: true, follow: true },
 };
 
@@ -29,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#05070b", width: "device-width"
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "THRONZ",
+  name: "ThronZ Digital",
   url: SITE_URL,
   logo: `${SITE_URL}/icon.svg`,
   slogan: brand.tagline,

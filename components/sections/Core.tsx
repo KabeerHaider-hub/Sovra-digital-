@@ -221,7 +221,7 @@ export function AIAction() {
               Marketing gets attention. <span className="text-cyan-grad">AI turns attention into action.</span>
             </>
           }
-          sub="Your competition is still answering emails manually. Here’s what happens when a lead reaches a THRONZ system."
+          sub="Your competition is still answering emails manually. Here’s what happens when a lead reaches a ThronZ Digital system."
         />
         <div ref={ref} className="mt-16 grid gap-6 lg:grid-cols-2">
           <Reveal className="glass rounded-[1.75rem] p-7">
@@ -243,7 +243,7 @@ export function AIAction() {
           </Reveal>
           <Reveal delay={0.1} className="glass flex flex-col rounded-[1.75rem] p-7">
             <div className="flex items-center justify-between">
-              <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ice">THRONZ AI · conversation</p>
+              <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ice">ThronZ AI · conversation</p>
               <span className="sample-tag">Simulated demo</span>
             </div>
             <div className="mt-6 flex min-h-[300px] flex-col gap-3">

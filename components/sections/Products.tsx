@@ -21,7 +21,7 @@ export function AuditTeaser() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-2">
         <div>
           <SectionHead
-            eyebrow="THRONZ AI Audit · free"
+            eyebrow="ThronZ AI Audit · free"
             title={
               <>
                 Your website is telling a story. <span className="text-cyan-grad">Let’s see what it’s costing you.</span>
@@ -130,7 +130,7 @@ export function RoyalReceptionist() {
           <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-cyan/20 blur-[120px]" />
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <p className="font-serif text-sm tracking-[0.3em] text-champagne">ROYAL RECEPTIONIST · BY THRONZ</p>
+              <p className="font-serif text-sm tracking-[0.3em] text-champagne">ROYAL RECEPTIONIST · BY THRONZ DIGITAL</p>
               <h2 className="mt-5 font-display text-4xl font-medium leading-[1.02] md:text-6xl">
                 Your business never sleeps. <span className="text-cyan-grad">Neither should your receptionist.</span>
               </h2>

@@ -34,7 +34,7 @@ export default function Nav() {
         aria-label="Main"
         className={`container-x flex items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 md:px-6 ${scrolled ? "glass-strong shadow-[0_10px_40px_-20px_rgba(0,217,255,0.5)]" : "border border-transparent"}`}
       >
-        <Link href="/" aria-label="THRONZ home" className="shrink-0">
+        <Link href="/" aria-label="ThronZ Digital home" className="shrink-0">
           <Logo size={28} animated />
         </Link>
         <ul className="hidden items-center gap-1 lg:flex">

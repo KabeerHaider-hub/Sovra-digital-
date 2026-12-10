@@ -12,7 +12,7 @@ export default function Hero() {
       <div className="container-x w-full">
         <div className="max-w-3xl">
           <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="eyebrow">
-            [ THRONZ · Your AI Growth Partner ]
+            [ THRONZ DIGITAL · Your AI Growth Partner ]
           </motion.p>
           <h1 className="mt-6 font-display text-[2.9rem] font-medium leading-[0.98] tracking-[-0.02em] text-snow sm:text-6xl md:text-7xl xl:text-[5.6rem]">
             {["Engineering Growth", "Through"].map((line, i) => (
