@@ -15,7 +15,7 @@ export function kbAnswer(raw: string, turn: number): KBReply {
     return { reply: "Happy to connect you with the team. Leave your name and email below and we’ll reply within one business day, or use the Book a call form.", action: "lead_form" };
 
   if (has(t, ["audit", "score", "analy", "check my site", "review my website"]))
-    return { reply: "Our free SOVRA AI Audit checks your site across 10 categories, from speed and SEO to chat, booking and AI-search readiness, and gives you 3 fixes to start with.", action: "audit", suggestions: ["What does it cost to fix?", "Talk to a human"] };
+    return { reply: "Our free THRONZ AI Audit checks your site across 10 categories, from speed and SEO to chat, booking and AI-search readiness, and gives you 3 fixes to start with.", action: "audit", suggestions: ["What does it cost to fix?", "Talk to a human"] };
 
   if (has(t, ["receptionist", "voice", "phone", "missed call", "24/7", "whatsapp", "instagram dm"]))
     return { reply: "Royal Receptionist answers chats, DMs and (optionally) calls 24/7, qualifies enquiries and books appointments. Setup is $300–$600, then $150–$400/month depending on usage and integrations.", suggestions: ["Book a demo", "Which industries?"] };
@@ -53,7 +53,7 @@ export function kbAnswer(raw: string, turn: number): KBReply {
   if (faq) return { reply: faq.a };
 
   if (turn <= 1 || has(t, ["hi", "hello", "hey", "salam"]))
-    return { reply: "Hi! I’m the SOVRA AI Assistant. What kind of business do you run, and what would you most like to improve: more leads, faster replies, or a better website?", suggestions: ["I run a clinic", "Real estate", "Shopify store", "Pricing"] };
+    return { reply: "Hi! I’m the THRONZ AI Assistant. What kind of business do you run, and what would you most like to improve: more leads, faster replies, or a better website?", suggestions: ["I run a clinic", "Real estate", "Shopify store", "Pricing"] };
 
   return { reply: "I’m not sure about that one, and I’d rather not guess. Want me to pass your question to the team? They reply within one business day.", action: "lead_form" };
 }

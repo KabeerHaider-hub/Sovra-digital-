@@ -92,7 +92,7 @@ export async function safeFetch(start: URL, opts: { maxBytes?: number; timeoutMs
       dispatcher: agent,
       redirect: "manual",
       signal: AbortSignal.timeout(opts.timeoutMs ?? 10000),
-      headers: { "user-agent": "Mozilla/5.0 (compatible; SOVRA-Audit/1.0; +website-audit)", accept: opts.accept ?? "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5" },
+      headers: { "user-agent": "Mozilla/5.0 (compatible; THRONZ-Audit/1.0; +website-audit)", accept: opts.accept ?? "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5" },
     });
     if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
       url = new URL(res.headers.get("location")!, url);

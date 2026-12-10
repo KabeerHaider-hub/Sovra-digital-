@@ -1,6 +1,6 @@
-# SOVRA DIGITAL website
+# THRONZ website
 
-One-page website for **SOVRA DIGITAL**, an AI-first digital agency ("Your AI Growth Partner"), plus a working **SOVRA AI Audit** tool, a site-wide **SOVRA AI Assistant** chatbot and Privacy/Terms pages.
+One-page website for **THRONZ**, an AI-first digital agency ("Your AI Growth Partner"), plus a working **THRONZ AI Audit** tool, a site-wide **THRONZ AI Assistant** chatbot and Privacy/Terms pages.
 
 Signature feature: a 3D headquarters (Three.js / react-three-fiber, a single instanced mesh with a custom shader) that **assembles floor by floor as you scroll** and is completed, crown and spire included, when the footer arrives.
 

@@ -1,5 +1,5 @@
 /**
- * SOVRA DIGITAL mark: three architectural pillars rising into a crown,
+ * THRONZ mark: three architectural pillars rising into a crown,
  * with a circuit node at the apex. Works as a one-colour mark down to 16px.
  */
 type Props = { size?: number; mono?: string; className?: string; animated?: boolean };
@@ -42,8 +42,8 @@ export function Logo({ size = 30, animated }: { size?: number; animated?: boolea
     <span className="inline-flex items-center gap-2.5">
       <LogoMark size={size} animated={animated} />
       <span className="leading-none">
-        <span className="block font-display text-[1.05rem] font-semibold tracking-[0.28em] text-snow">SOVRA</span>
-        <span className="mt-0.5 block font-mono text-[0.55rem] tracking-[0.55em] text-ice/80">DIGITAL</span>
+        <span className="block font-display text-[1.05rem] font-semibold tracking-[0.28em] text-snow">THRONZ</span>
+        <span className="mt-0.5 block font-mono text-[0.55rem] tracking-[0.42em] text-ice/80">AI GROWTH</span>
       </span>
     </span>
   );

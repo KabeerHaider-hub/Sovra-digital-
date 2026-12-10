@@ -1,16 +1,16 @@
 /**
- * Single source of truth for SOVRA DIGITAL business content.
+ * Single source of truth for THRONZ business content.
  * Pricing and positioning come from the "AI-First Digital Agency, 2027 Business Roadmap".
  * The chatbot knowledge base reads from this same file, so prices never drift.
  */
 
 export const brand = {
-  name: "SOVRA DIGITAL",
+  name: "THRONZ",
   positioning: "Your AI Growth Partner",
   tagline: "Rule Your Market. Powered by AI.",
   statement: "We build. AI does the boring part. You grow.",
   // Placeholders until the real details are supplied
-  email: "hello@sovradigital.example",
+  email: "hello@thronz.example",
   phone: "+00 000 000 0000",
   location: "Built in Pakistan for the US, UK, UAE and beyond",
   socials: [
@@ -193,15 +193,15 @@ export const processSteps = [
 ];
 
 export const roadmapProducts = [
-  { name: "SOVRA AI Audit", when: "Feb 2027", text: "Free website and growth audit. A first version is live on this site." },
+  { name: "THRONZ AI Audit", when: "Feb 2027", text: "Free website and growth audit. A first version is live on this site." },
   { name: "Royal Receptionist", when: "Apr 2027", text: "AI chat, messaging and voice receptionist, rented monthly." },
   { name: "AI Search Visibility", when: "May 2027", text: "Monthly AI Visibility Report: are ChatGPT and Gemini recommending you?" },
   { name: "Client Growth OS", when: "Jul 2027", text: "One branded dashboard for leads, ads, rankings and AI activity." },
-  { name: "SOVRA Community", when: "Q2 2027", text: "Free n8n templates, prompt packs, guides and live workshops." },
+  { name: "THRONZ Community", when: "Q2 2027", text: "Free n8n templates, prompt packs, guides and live workshops." },
 ];
 
 export const faqs = [
-  { q: "What does SOVRA DIGITAL actually do?", a: "One team handles your website, branding, content, SEO, ads and AI automation. Instead of separate deliverables, we build connected systems that attract customers, respond to leads and remove repetitive work." },
+  { q: "What does THRONZ actually do?", a: "One team handles your website, branding, content, SEO, ads and AI automation. Instead of separate deliverables, we build connected systems that attract customers, respond to leads and remove repetitive work." },
   { q: "How much does it cost?", a: "One-time projects start at $400–$500 (brand kit, landing page sprint) and retainers start at $150/month for the AI Care Plan. Our flagship Growth OS is $2,000–$4,500/month. Exact pricing depends on scope, and every proposal comes with three options." },
   { q: "Is ad spend included in PPC management?", a: "No. Ad spend is paid directly to Google, Meta or TikTok. Our management fee is $500–$1,500/month or 10–15% of spend." },
   { q: "How fast can you launch?", a: "A landing page sprint is delivered in 7 days. A Royal Receptionist chatbot uses a niche template and is designed for a 48-hour launch. Larger websites and stores are scoped in the proposal." },

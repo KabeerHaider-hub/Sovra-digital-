@@ -1,4 +1,4 @@
--- SOVRA DIGITAL: lead + audit storage (Supabase / Postgres)
+-- THRONZ: lead + audit storage (Supabase / Postgres)
 create table if not exists public.leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -30,7 +30,7 @@ create table if not exists public.clients (
 create table if not exists public.client_members (
   client_id uuid references public.clients(id) on delete cascade,
   user_id uuid not null, -- auth.users.id
-  role text not null check (role in ('owner','viewer','sovra_admin')),
+  role text not null check (role in ('owner','viewer','thronz_admin')),
   primary key (client_id, user_id)
 );
 alter table public.clients enable row level security;

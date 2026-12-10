@@ -53,7 +53,7 @@ export default function AuditTool() {
     <section className="relative px-5 pb-32 pt-36 md:px-10">
       <div className="container-x">
         <div className="no-print max-w-3xl">
-          <p className="eyebrow">[ SOVRA AI Audit · free ]</p>
+          <p className="eyebrow">[ THRONZ AI Audit · free ]</p>
           <h1 className="mt-5 font-display text-4xl font-medium leading-[1.02] md:text-6xl">
             Your website is telling a story. <span className="text-cyan-grad">Let’s see what it’s costing you.</span>
           </h1>
@@ -110,7 +110,7 @@ function Report({ report, summary }: { report: AuditReport; summary: string | nu
       <div className="glass-strong grid gap-8 rounded-[1.75rem] p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:p-10">
         <ScoreRing score={score} size={150} />
         <div>
-          <p className="eyebrow">SOVRA AI Audit report</p>
+          <p className="eyebrow">THRONZ AI Audit report</p>
           <h2 className="mt-2 font-display text-3xl md:text-4xl">{host}</h2>
           <p className="mt-2 text-sm text-silver">Checked {new Date(report.fetchedAt).toLocaleString()} · {report.categories.filter((c) => c.score !== null).length} of 10 categories measured</p>
           {!report.pagespeed.measured && <p className="mt-2 text-xs text-silver/70">{report.pagespeed.note}</p>}

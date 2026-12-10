@@ -9,18 +9,18 @@ import { brand } from "@/lib/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "SOVRA DIGITAL · Your AI Growth Partner", template: "%s · SOVRA DIGITAL" },
+  title: { default: "THRONZ · Your AI Growth Partner", template: "%s · THRONZ" },
   description:
-    "SOVRA DIGITAL is an AI-first digital agency. One team for websites, branding, content, SEO, ads and AI automation, building intelligent growth systems for businesses in the US, UK and UAE.",
+    "THRONZ is an AI-first digital agency. One team for websites, branding, content, SEO, ads and AI automation, building intelligent growth systems for businesses in the US, UK and UAE.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "SOVRA DIGITAL",
-    title: "SOVRA DIGITAL · Rule Your Market. Powered by AI.",
+    siteName: "THRONZ",
+    title: "THRONZ · Rule Your Market. Powered by AI.",
     description: "Websites, brands, marketing and AI automation built as one intelligent growth system.",
     url: SITE_URL,
   },
-  twitter: { card: "summary_large_image", title: "SOVRA DIGITAL", description: brand.tagline },
+  twitter: { card: "summary_large_image", title: "THRONZ", description: brand.tagline },
   robots: { index: true, follow: true },
 };
 
@@ -29,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#05070b", width: "device-width"
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "SOVRA DIGITAL",
+  name: "THRONZ",
   url: SITE_URL,
   logo: `${SITE_URL}/icon.svg`,
   slogan: brand.tagline,

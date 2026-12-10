@@ -22,7 +22,7 @@ export default function BuildHud() {
   return (
     <div aria-hidden="true" className="no-print pointer-events-none fixed bottom-6 left-6 z-40 hidden font-mono text-[0.62rem] uppercase tracking-[0.2em] text-silver/80 md:block">
       <div className="flex items-center gap-3">
-        <span className="text-ice">{pct === 100 ? "SOVRA HQ · complete" : `Building SOVRA HQ · L${String(floor).padStart(2, "0")}`}</span>
+        <span className="text-ice">{pct === 100 ? "THRONZ HQ · complete" : `Building THRONZ HQ · L${String(floor).padStart(2, "0")}`}</span>
       </div>
       <div className="mt-2 h-px w-44 bg-ice/15">
         <div className="h-px bg-cyan shadow-[0_0_8px_#00d9ff]" style={{ width: `${pct}%` }} />

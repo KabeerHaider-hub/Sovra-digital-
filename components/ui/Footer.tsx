@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-16 flex flex-col gap-4 border-t border-ice/10 pt-8 text-xs text-silver/70 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} SOVRA DIGITAL. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} THRONZ. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/audit" className="hover:text-snow">Free AI Audit</Link>
             <Link href="/privacy" className="hover:text-snow">Privacy Policy</Link>

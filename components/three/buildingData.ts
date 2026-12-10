@@ -1,5 +1,5 @@
 /**
- * Procedural blueprint for SOVRA HQ: a twisting glass skyscraper that assembles as
+ * Procedural blueprint for THRONZ HQ: a twisting glass skyscraper that assembles as
  * the visitor scrolls. Three part types share one format:
  *   structure = white architectural concrete/aluminium
  *   glass     = reflective curtain wall

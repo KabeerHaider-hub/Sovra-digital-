@@ -80,7 +80,7 @@ export async function deliverLead(lead: Lead): Promise<{ ok: boolean; delivered:
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${process.env.RESEND_API_KEY}` },
         body: JSON.stringify({
-          from: process.env.LEAD_FROM_EMAIL || "SOVRA Website <onboarding@resend.dev>",
+          from: process.env.LEAD_FROM_EMAIL || "THRONZ Website <onboarding@resend.dev>",
           to: [process.env.LEAD_NOTIFY_EMAIL],
           subject: `New ${record.source} lead: ${record.name || record.email}`,
           text: JSON.stringify(record, null, 2),

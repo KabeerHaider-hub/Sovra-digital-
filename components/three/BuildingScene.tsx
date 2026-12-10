@@ -53,7 +53,7 @@ function withAssembly<T extends THREE.Material>(mat: T, uniforms: { uProgress: {
         `#include <dithering_fragment>\n gl_FragColor.rgb += vec3(0.0, 0.85, 1.0) * vArrive * (1.0 - vArrive) * 3.0;`,
       );
   };
-  mat.customProgramCacheKey = () => `sovra-assembly-${flash}`;
+  mat.customProgramCacheKey = () => `thronz-assembly-${flash}`;
   return mat;
 }
 

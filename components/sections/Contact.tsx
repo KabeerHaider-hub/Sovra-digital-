@@ -125,7 +125,7 @@ export function FinalCTA() {
             <a href="#contact" className="btn-primary">Let’s talk growth <ArrowUpRight size={16} /></a>
             <Link href="/audit" className="btn-gold">Free AI audit</Link>
           </div>
-          <p className="mt-10 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-silver/60">SOVRA HQ · construction complete at the footer</p>
+          <p className="mt-10 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-silver/60">THRONZ HQ · construction complete at the footer</p>
         </Reveal>
       </div>
     </section>

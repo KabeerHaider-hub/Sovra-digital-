@@ -12,7 +12,7 @@ export default function Hero() {
       <div className="container-x w-full">
         <div className="max-w-3xl">
           <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="eyebrow">
-            [ SOVRA DIGITAL · Your AI Growth Partner ]
+            [ THRONZ · Your AI Growth Partner ]
           </motion.p>
           <h1 className="mt-6 font-display text-[2.9rem] font-medium leading-[0.98] tracking-[-0.02em] text-snow sm:text-6xl md:text-7xl xl:text-[5.6rem]">
             {["Engineering Growth", "Through"].map((line, i) => (
@@ -43,7 +43,7 @@ export default function Hero() {
         <DashboardPreview />
 
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }} className="absolute bottom-8 right-5 hidden font-mono text-[0.65rem] tracking-[0.25em] text-silver md:right-10 md:block">
-          [ SCROLL ] · WATCH SOVRA HQ RISE
+          [ SCROLL ] · WATCH THRONZ HQ RISE
         </motion.div>
       </div>
     </section>
