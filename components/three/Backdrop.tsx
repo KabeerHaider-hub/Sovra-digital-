@@ -11,8 +11,9 @@ export default function Backdrop() {
       <div className="absolute inset-0 opacity-80 md:opacity-100">
         <BuildingScene />
       </div>
-      {/* keep copy readable on small screens */}
-      <div className="absolute inset-0 bg-gradient-to-r from-void/70 via-void/20 to-transparent md:from-void/60 md:via-transparent" />
+      {/* readability scrim: darkens the scene behind the copy while keeping the tower visible */}
+      <div className="absolute inset-0 bg-void/55 md:bg-transparent md:bg-gradient-to-r md:from-void/90 md:via-void/60 md:to-void/20" />
+      <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_25%_50%,rgba(5,7,11,0.55),transparent_75%)]" />
     </div>
   );
 }

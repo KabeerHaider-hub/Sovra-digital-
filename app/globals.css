@@ -69,10 +69,10 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
 
 @layer components {
   .glass {
-    background: linear-gradient(180deg, rgba(16, 45, 80, 0.42), rgba(7, 20, 38, 0.55));
+    background: linear-gradient(180deg, rgba(13, 38, 68, 0.74), rgba(6, 16, 31, 0.86));
     border: 1px solid rgba(117, 223, 255, 0.12);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(130%);
+    -webkit-backdrop-filter: blur(24px) saturate(130%);
   }
   .glass-strong {
     background: linear-gradient(180deg, rgba(11, 35, 64, 0.82), rgba(5, 7, 11, 0.88));
@@ -205,3 +205,9 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
   body, html { background: #fff !important; color: #000 !important; }
   .print-area * { color: #000 !important; background: transparent !important; border-color: #999 !important; box-shadow: none !important; }
 }
+
+/* Keep copy legible over the 3D tower */
+main :is(h1, h2, h3, h4, p, li, blockquote, dt, dd) {
+  text-shadow: 0 1px 2px rgba(5, 7, 11, 0.9), 0 2px 24px rgba(5, 7, 11, 0.85);
+}
+main .text-cyan-grad, main .text-gold-grad, main .text-transparent { text-shadow: none; }
