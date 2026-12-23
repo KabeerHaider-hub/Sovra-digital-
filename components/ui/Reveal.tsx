@@ -19,8 +19,8 @@ export function SectionHead({ eyebrow, title, sub, align = "left" }: { eyebrow: 
   return (
     <Reveal className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       <p className="eyebrow">[ {eyebrow} ]</p>
-      <h2 className="mt-5 font-display text-4xl font-medium leading-[1.02] tracking-tight text-snow md:text-6xl">{title}</h2>
-      {sub && <p className="mt-6 text-lg leading-relaxed text-silver">{sub}</p>}
+      <h2 className="mt-4 font-display text-[2.15rem] sm:text-4xl font-medium leading-[1.02] tracking-tight text-snow md:text-6xl">{title}</h2>
+      {sub && <p className="mt-4 text-base md:mt-6 md:text-lg leading-relaxed text-silver">{sub}</p>}
     </Reveal>
   );
 }

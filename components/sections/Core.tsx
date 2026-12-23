@@ -58,7 +58,7 @@ export function AIAction() {
           }
           sub="Your competition is still answering emails manually. Here’s what happens when a lead reaches a ThronZ Digital system."
         />
-        <div ref={ref} className="mt-16 grid gap-6 lg:grid-cols-2">
+        <div ref={ref} className="mt-10 grid gap-6 md:mt-14 lg:grid-cols-2 [&>*]:min-w-0">
           <Reveal className="glass rounded-[1.75rem] p-7">
             <div className="flex items-center justify-between">
               <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ice">Lead workflow</p>

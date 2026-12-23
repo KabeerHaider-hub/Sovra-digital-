@@ -53,7 +53,8 @@ html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-body { font-family: var(--font-sans); overflow-x: hidden; }
+html, body { overflow-x: clip; }
+body { font-family: var(--font-sans); }
 ::selection { background: rgba(0, 217, 255, 0.3); color: #fff; }
 
 /* Fine grain over everything */
@@ -188,8 +189,8 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
     border: 1px dashed rgba(243, 229, 171, 0.45);
     background: rgba(5, 7, 11, 0.5);
   }
-  .section { position: relative; padding: 8rem 1.25rem; }
-  @media (min-width: 768px) { .section { padding: 10rem 2.5rem; } }
+  .section { position: relative; padding: 4.5rem 1.25rem; }
+  @media (min-width: 768px) { .section { padding: 6.5rem 2.5rem; } }
   .container-x { margin-inline: auto; max-width: 80rem; }
 }
 

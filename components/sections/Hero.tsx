@@ -8,7 +8,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] items-center px-5 pb-24 pt-32 md:px-10">
+    <section className="relative flex min-h-[100svh] items-center px-5 pb-14 pt-28 md:px-10 md:pb-24 md:pt-32">
       <div className="container-x w-full">
         <div className="max-w-3xl">
           <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="eyebrow">

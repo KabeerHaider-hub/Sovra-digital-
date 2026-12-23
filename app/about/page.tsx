@@ -25,7 +25,7 @@ export default function AboutPage() {
         <Link href="/contact" className="btn-ghost">Talk to us</Link>
       </PageHero>
       <section className="section">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
+        <div className="container-x grid gap-10 lg:gap-14 lg:grid-cols-12 [&>*]:min-w-0">
           <div className="lg:col-span-6">
             <SectionHead eyebrow="Our story" title={<>Built for businesses that <span className="font-serif italic text-champagne">want more for less.</span></>} />
             <Reveal delay={0.1}>

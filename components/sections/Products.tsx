@@ -18,8 +18,8 @@ export function AuditTeaser() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
   return (
     <section id="audit" className="section scroll-mt-20">
-      <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-        <div>
+      <div className="container-x grid items-center gap-10 lg:gap-14 lg:grid-cols-2 [&>*]:min-w-0">
+        <div className="min-w-0">
           <SectionHead
             eyebrow="ThronZ AI Audit · free"
             title={
@@ -45,15 +45,15 @@ export function AuditTeaser() {
           </Reveal>
         </div>
         <Reveal delay={0.15}>
-          <div ref={ref} className="glass relative rounded-[1.75rem] p-7">
+          <div ref={ref} className="glass relative rounded-[1.75rem] p-5 sm:p-7">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ice">Audit report</span>
               <span className="sample-tag">Example interface</span>
             </div>
             <div className="mt-6 flex items-center gap-6">
               <ScoreRing score={inView ? 56 : 0} />
-              <div>
-                <p className="font-display text-2xl">examplebusiness.com</p>
+              <div className="min-w-0">
+                <p className="break-words font-display text-xl sm:text-2xl">examplebusiness.com</p>
                 <p className="mt-1 text-sm text-silver">3 quick wins found · 10 categories</p>
               </div>
             </div>

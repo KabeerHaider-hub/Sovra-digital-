@@ -39,7 +39,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="section scroll-mt-20">
-      <div className="container-x grid gap-14 lg:grid-cols-12">
+      <div className="container-x grid gap-10 lg:gap-14 lg:grid-cols-12 [&>*]:min-w-0">
         <div className="lg:col-span-5">
           <SectionHead eyebrow="Book a call" title={<>Let’s talk about your <span className="text-cyan-grad">next growth move.</span></>} sub="Tell us where you are and where you want to be. We reply within one business day with next steps and a clear quote." />
           <Reveal delay={0.1} className="mt-10 space-y-4 text-sm text-silver">
@@ -116,7 +116,7 @@ function Field({ label, name, type = "text", required, placeholder }: { label: s
 
 export function FinalCTA() {
   return (
-    <section className="section !pb-40 text-center">
+    <section className="section !pb-24 text-center md:!pb-32">
       <div className="container-x">
         <Reveal>
           <p className="font-serif text-sm tracking-[0.35em] text-champagne">BUILD SMARTER · MOVE FASTER · RULE YOUR MARKET</p>
