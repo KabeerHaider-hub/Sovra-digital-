@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { brand, services, industries } from "@/lib/content";
+import { brand } from "@/lib/content";
+import { services } from "@/lib/services";
 
 export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-ice/10 bg-gradient-to-b from-transparent via-void/40 to-void/80 px-5 pb-10 pt-20 md:px-10">
       <div className="container-x">
         <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <Logo size={34} />
             <p className="mt-6 max-w-xs text-silver">{brand.statement}</p>
             <p className="mt-3 font-serif text-sm tracking-[0.2em] text-champagne">{brand.tagline}</p>
           </div>
-          <FooterCol title="Solutions" items={services.map((s) => ({ label: s.title, href: "/#services" }))} />
-          <FooterCol title="Industries" items={industries.map((i) => ({ label: i.name, href: "/#industries" }))} />
+          <FooterCol title="Build & Sell" items={services.slice(0, 6).map((s) => ({ label: s.title, href: `/services/${s.slug}` }))} />
+          <FooterCol title="Grow & Create" items={[...services.slice(6).map((s) => ({ label: s.title, href: `/services/${s.slug}` })), { label: "About", href: "/about" }, { label: "Portfolio", href: "/portfolio" }, { label: "Contact", href: "/contact" }]} />
           <div className="md:col-span-3">
             <h3 className="eyebrow">Contact</h3>
             <ul className="mt-5 space-y-2.5 text-sm text-silver">
@@ -46,7 +47,7 @@ export default function Footer() {
 
 function FooterCol({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
-    <div className="md:col-span-2">
+    <div className="md:col-span-3">
       <h3 className="eyebrow">{title}</h3>
       <ul className="mt-5 space-y-2.5 text-sm">
         {items.map((i) => (

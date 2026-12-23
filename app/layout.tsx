@@ -9,15 +9,15 @@ import { brand } from "@/lib/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "ThronZ Digital · Your AI Growth Partner", template: "%s · ThronZ Digital" },
+  title: { default: "ThronZ Digital · Web, Apps, E-Commerce, SEO & Marketing Agency", template: "%s · ThronZ Digital" },
   description:
-    "ThronZ Digital is an AI-first digital agency. One team for websites, branding, content, SEO, ads and AI automation, building intelligent growth systems for businesses in the US, UK and UAE.",
+    "ThronZ Digital is a full-service digital agency. One team for websites, mobile apps, software, AI automation, online stores, Amazon and marketplace management, SEO, ads, social media, branding and ebooks, at prices built for growing businesses.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "ThronZ Digital",
-    title: "ThronZ Digital · Rule Your Market. Powered by AI.",
-    description: "Websites, brands, marketing and AI automation built as one intelligent growth system.",
+    title: "ThronZ Digital · Everything digital. One team.",
+    description: "Websites, apps, stores, marketing and AI, built and run by one team.",
     url: SITE_URL,
   },
   twitter: { card: "summary_large_image", title: "ThronZ Digital", description: brand.tagline },
@@ -33,7 +33,7 @@ const orgSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/icon.svg`,
   slogan: brand.tagline,
-  description: "AI-first digital agency: websites, branding, social, PPC, SEO & AI search, and AI automation.",
+  description: "Full-service digital agency: websites, mobile apps, software, AI automation, e-commerce, marketplace management, SEO, PPC, social media, branding and ebook publishing.",
   areaServed: ["US", "GB", "AE"],
 };
 

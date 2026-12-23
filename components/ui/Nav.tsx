@@ -6,13 +6,11 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 
 export const navLinks = [
-  { href: "/#services", label: "Solutions" },
-  { href: "/#ai", label: "AI" },
-  { href: "/#industries", label: "Industries" },
-  { href: "/#work", label: "Work" },
+  { href: "/services", label: "Services" },
   { href: "/#pricing", label: "Pricing" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Book a Call" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Nav() {

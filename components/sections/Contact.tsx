@@ -1,15 +1,23 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, AlertTriangle, Loader2 } from "lucide-react";
 import { Reveal, SectionHead } from "@/components/ui/Reveal";
-import { brand, industries, services } from "@/lib/content";
+import { brand } from "@/lib/content";
+import { services } from "@/lib/services";
 
 const budgets = ["Under $1,000", "$1,000 – $3,000", "$3,000 – $5,000", "$5,000+ / month", "Not sure yet"];
 
 export function Contact() {
   const [state, setState] = useState<{ status: "idle" | "sending" | "ok" | "error"; msg?: string; cal?: string | null }>({ status: "idle" });
   const [picked, setPicked] = useState<string[]>([]);
+  const [pkg, setPkg] = useState("");
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const svc = q.get("service");
+    if (svc && services.some((s) => s.title === svc)) setPicked([svc]);
+    setPkg(q.get("package") ?? "");
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -33,7 +41,7 @@ export function Contact() {
     <section id="contact" className="section scroll-mt-20">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionHead eyebrow="Book a call" title={<>Let’s talk about your <span className="text-cyan-grad">next growth move.</span></>} sub="Tell us where you are and where you want to be. We reply within one business day with next steps, and usually a free AI audit of your site." />
+          <SectionHead eyebrow="Book a call" title={<>Let’s talk about your <span className="text-cyan-grad">next growth move.</span></>} sub="Tell us where you are and where you want to be. We reply within one business day with next steps and a clear quote." />
           <Reveal delay={0.1} className="mt-10 space-y-4 text-sm text-silver">
             <p>Prefer email? <span className="text-snow">{brand.email}</span> <span className="text-silver/60">(placeholder)</span></p>
             <Link href="/audit" className="btn-ghost">Or run the free AI audit first <ArrowUpRight size={14} /></Link>
@@ -49,19 +57,13 @@ export function Contact() {
             </div>
           ) : (
             <form onSubmit={submit} className="glass-strong grid gap-4 rounded-[1.75rem] p-6 md:grid-cols-2 md:p-8">
+              <input type="hidden" name="package" value={pkg} />
               <input type="text" name="company_website_hp" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <Field label="Full name" name="name" required />
               <Field label="Business email" name="email" type="email" required />
               <Field label="Company" name="company" />
               <Field label="Website" name="website" placeholder="https://" />
-              <label className="text-sm text-silver">
-                Industry
-                <select name="industry" className="field mt-1.5" defaultValue="">
-                  <option value="" disabled>Select…</option>
-                  {industries.map((i) => <option key={i.id}>{i.name}</option>)}
-                  <option>Other</option>
-                </select>
-              </label>
+              <Field label="Phone / WhatsApp" name="phone" type="tel" />
               <label className="text-sm text-silver">
                 Budget range
                 <select name="budget" className="field mt-1.5" defaultValue="">
@@ -72,7 +74,7 @@ export function Contact() {
               <fieldset className="md:col-span-2">
                 <legend className="text-sm text-silver">Services you need</legend>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {[...services.map((s) => s.title), "Royal Receptionist"].map((s) => {
+                  {services.map((s) => s.title).map((s) => {
                     const on = picked.includes(s);
                     return (
                       <button type="button" key={s} aria-pressed={on} onClick={() => setPicked((p) => (on ? p.filter((x) => x !== s) : [...p, s]))} className={`rounded-full border px-3.5 py-1.5 text-xs transition ${on ? "border-cyan bg-cyan/15 text-snow" : "border-ice/15 text-silver hover:border-ice/40"}`}>
@@ -83,8 +85,8 @@ export function Contact() {
                 </div>
               </fieldset>
               <label className="text-sm text-silver md:col-span-2">
-                Business goals
-                <textarea name="goals" rows={4} maxLength={3000} className="field mt-1.5 resize-none" placeholder="e.g. More booked consultations from Instagram, faster replies to property enquiries…" />
+                Tell us about your project
+                <textarea name="goals" rows={4} maxLength={3000} className="field mt-1.5 resize-none" placeholder={pkg ? `Interested in the ${pkg} package. Tell us about your project…` : "What do you want to build or improve? Timeline, target market, links…"} />
               </label>
               {state.status === "error" && (
                 <p role="alert" className="flex items-start gap-2 rounded-xl border border-champagne/30 bg-champagne/5 p-3 text-sm text-champagne md:col-span-2"><AlertTriangle size={16} className="mt-0.5 shrink-0" />{state.msg}</p>
@@ -122,7 +124,7 @@ export function FinalCTA() {
             Ready to build something <span className="text-cyan-grad">smarter?</span>
           </h2>
           <div className="mt-12 flex flex-wrap justify-center gap-3">
-            <a href="#contact" className="btn-primary">Let’s talk growth <ArrowUpRight size={16} /></a>
+            <a href="/contact" className="btn-primary">Let’s talk growth <ArrowUpRight size={16} /></a>
             <Link href="/audit" className="btn-gold">Free AI audit</Link>
           </div>
           <p className="mt-10 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-silver/60">THRONZ HQ · construction complete at the footer</p>

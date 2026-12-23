@@ -1,30 +1,23 @@
 import Hero from "@/components/sections/Hero";
-import { Marquee, Problem, Services, AIAction, Commitments } from "@/components/sections/Core";
-import { AuditTeaser, RoyalReceptionist } from "@/components/sections/Products";
-import { Industries, Work, Process, GrowthOS, Pricing, Roadmap, About, Testimonials, FAQ } from "@/components/sections/Business";
+import { Marquee, AIAction } from "@/components/sections/Core";
+import { AuditTeaser } from "@/components/sections/Products";
+import { Pillars, ServicesGrid, PricingOverview, Steps, FaqList } from "@/components/sections/ServiceBlocks";
 import { Contact, FinalCTA } from "@/components/sections/Contact";
 import BuildHud from "@/components/ui/BuildHud";
+import { companyProcess, faqs } from "@/lib/content";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Marquee />
-      <Problem />
-      <Services />
+      <Pillars />
+      <ServicesGrid />
       <AIAction />
-      <Commitments />
       <AuditTeaser />
-      <RoyalReceptionist />
-      <Industries />
-      <Work />
-      <Process />
-      <GrowthOS />
-      <Pricing />
-      <Roadmap />
-      <About />
-      <Testimonials />
-      <FAQ />
+      <Steps title={<>Five steps. <span className="text-cyan-grad">One plan.</span></>} steps={companyProcess} />
+      <PricingOverview />
+      <FaqList items={faqs} />
       <Contact />
       <FinalCTA />
       <BuildHud />

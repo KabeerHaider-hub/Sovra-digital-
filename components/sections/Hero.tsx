@@ -12,27 +12,27 @@ export default function Hero() {
       <div className="container-x w-full">
         <div className="max-w-3xl">
           <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="eyebrow">
-            [ THRONZ DIGITAL · Your AI Growth Partner ]
+            [ THRONZ DIGITAL · Full-service digital agency ]
           </motion.p>
           <h1 className="mt-6 font-display text-[2.9rem] font-medium leading-[0.98] tracking-[-0.02em] text-snow sm:text-6xl md:text-7xl xl:text-[5.6rem]">
-            {["Engineering Growth", "Through"].map((line, i) => (
+            {["Everything Digital.", "One Team."].map((line, i) => (
               <motion.span key={line} className="block" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.1 + i * 0.12, ease }}>
                 {line}
               </motion.span>
             ))}
             <motion.span className="block text-cyan-grad" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.34, ease }}>
-              Intelligent Systems.
+              Smarter Prices.
             </motion.span>
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 1 }} className="mt-7 font-serif text-sm tracking-[0.25em] text-champagne md:text-base">
-            YOUR BUSINESS DESERVES MORE THAN MARKETING.
+            BUILD · SELL · GROW · RULE YOUR MARKET
           </motion.p>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.9, ease }} className="mt-5 max-w-xl text-lg leading-relaxed text-silver">
-            We combine AI, technology and digital strategy to build smarter business experiences, automate operations and accelerate growth.
+            Websites, mobile apps, software, AI automation, online stores, marketplaces, SEO, ads, social media, branding and ebooks, built and run by one team for businesses in the US, UK and worldwide.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95, duration: 0.9, ease }} className="mt-10 flex flex-wrap gap-3">
             <a href="#services" className="btn-primary">
-              Explore our solutions <ArrowDown size={16} />
+              Explore our services <ArrowDown size={16} />
             </a>
             <Link href="/audit" className="btn-gold">
               Get your free AI audit <ArrowUpRight size={16} />

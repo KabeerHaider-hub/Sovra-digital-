@@ -7,7 +7,7 @@ import { Bot, X, Send, RotateCcw, UserRound, ArrowUpRight, Loader2 } from "lucid
 type Msg = { role: "user" | "assistant"; content: string; action?: "lead_form" | "audit" };
 const STORE = "thronz-chat-v1";
 const greeting: Msg = { role: "assistant", content: "Hi, I’m the ThronZ AI Assistant. Tell me a little about your business and what you’d like to improve, and I’ll point you to the right solution." };
-const starters = ["I run a dental clinic", "How much does a website cost?", "What is Royal Receptionist?", "Run a free AI audit"];
+const starters = ["How much does a website cost?", "I sell on Amazon", "I need a mobile app", "Run a free AI audit"];
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);

@@ -240,11 +240,11 @@ function detect(lower: string, map: Record<string, string>) {
 }
 
 function serviceFor(cat: string) {
-  if (/performance|technical|on-page|mobile/i.test(cat)) return "Website Development + SEO";
-  if (/conversion|contact/i.test(cat)) return "Conversion-focused website";
-  if (/chat|booking/i.test(cat)) return "Royal Receptionist";
-  if (/review/i.test(cat)) return "Review automation";
-  if (/tracking|advertising/i.test(cat)) return "PPC & tracking setup";
-  if (/ai search/i.test(cat)) return "SEO + AI Search (GEO)";
-  return "Growth OS";
+  if (/performance|technical|on-page|mobile/i.test(cat)) return "Website Design & Development + SEO Services";
+  if (/conversion|contact/i.test(cat)) return "Website Design & Development";
+  if (/chat|booking/i.test(cat)) return "AI & Automation (chatbot and booking)";
+  if (/review/i.test(cat)) return "AI & Automation (review requests)";
+  if (/tracking|advertising/i.test(cat)) return "PPC & Paid Advertising";
+  if (/ai search/i.test(cat)) return "SEO Services (AI search visibility)";
+  return "Custom package";
 }

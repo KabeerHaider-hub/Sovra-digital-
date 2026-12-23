@@ -35,7 +35,11 @@ export function parseLead(body: unknown, source: Lead["source"]): { lead?: Lead;
       budget: clip(b.budget, 60),
       goals: clip(b.goals, 3000),
       services,
-      meta: typeof b.meta === "object" && b.meta ? JSON.parse(JSON.stringify(b.meta).slice(0, 20000) || "{}") : undefined,
+      meta: {
+        ...(typeof b.meta === "object" && b.meta ? JSON.parse(JSON.stringify(b.meta).slice(0, 20000) || "{}") : {}),
+        ...(clip(b.phone, 40) ? { phone: clip(b.phone, 40) } : {}),
+        ...(clip(b.package, 80) ? { package: clip(b.package, 80) } : {}),
+      },
     },
   };
 }
